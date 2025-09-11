@@ -12,8 +12,11 @@ import {
   CubeIcon,
   BuildingStorefrontIcon,
   UsersIcon,
+  UserGroupIcon,
   MapPinIcon,
   DocumentChartBarIcon,
+  ChartBarIcon,
+  CircleStackIcon,
   Cog6ToothIcon,
   ArrowRightOnRectangleIcon,
   Bars3Icon,
@@ -69,14 +72,36 @@ const navigation: NavigationItem[] = [
     icon: MapPinIcon,
   },
   {
+    name: 'Customer Clustering',
+    href: '/customer-clustering',
+    icon: UserGroupIcon,
+  },
+  {
     name: 'Reports',
     href: '/reports',
     icon: DocumentChartBarIcon,
   },
   {
+    name: 'Clustering Reports',
+    href: '/clustering-reports',
+    icon: ChartBarIcon,
+  },
+  {
+    name: 'Product Wise Sales',
+    href: '/product-wise-sales',
+    icon: CubeIcon,
+    requiredRole: ['kpo', 'admin', 'manager'],
+  },
+  {
     name: 'User Management',
     href: '/user-management',
     icon: UsersIcon,
+    requiredRole: ['admin', 'manager'],
+  },
+  {
+    name: 'Data Management',
+    href: '/data-management',
+    icon: CircleStackIcon,
     requiredRole: ['admin', 'manager'],
   },
   {

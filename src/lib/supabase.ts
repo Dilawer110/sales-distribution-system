@@ -25,7 +25,7 @@ export type Database = {
           id: string
           email: string
           full_name: string
-          role: 'admin' | 'sales_rep' | 'operator' | 'manager'
+          role: 'admin' | 'recovery_officer' | 'kpo' | 'manager' | 'order_booker' | 'deliveryman'
           phone: string | null
           address: string | null
           is_active: boolean
@@ -36,7 +36,7 @@ export type Database = {
           id: string
           email: string
           full_name: string
-          role?: 'admin' | 'sales_rep' | 'operator' | 'manager'
+          role?: 'admin' | 'recovery_officer' | 'kpo' | 'manager' | 'order_booker' | 'deliveryman'
           phone?: string | null
           address?: string | null
           is_active?: boolean
@@ -44,7 +44,7 @@ export type Database = {
         Update: {
           email?: string
           full_name?: string
-          role?: 'admin' | 'sales_rep' | 'operator' | 'manager'
+          role?: 'admin' | 'recovery_officer' | 'kpo' | 'manager' | 'order_booker' | 'deliveryman'
           phone?: string | null
           address?: string | null
           is_active?: boolean

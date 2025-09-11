@@ -21,7 +21,7 @@ interface UserProfile {
   id: string
   email: string
   full_name: string
-  role: 'admin' | 'sales_rep' | 'operator' | 'manager'
+  role: 'admin' | 'recovery_officer' | 'kpo' | 'manager' | 'order_booker' | 'deliveryman'
   phone: string | null
   address: string | null
   is_active: boolean
@@ -32,7 +32,7 @@ interface UserProfile {
 interface UserFormData {
   email: string
   full_name: string
-  role: 'admin' | 'sales_rep' | 'operator' | 'manager'
+  role: 'admin' | 'recovery_officer' | 'kpo' | 'manager' | 'order_booker' | 'deliveryman'
   phone: string
   address: string
   password: string
@@ -72,8 +72,8 @@ const rolePermissions: RolePermission[] = [
     ],
   },
   {
-    role: 'sales_rep',
-    description: 'Sales focused access for customer and order management',
+    role: 'recovery_officer',
+    description: 'Recovery focused access for customer account management',
     permissions: [
       'Create/Edit Sales Orders',
       'Manage Customers',
@@ -83,13 +83,33 @@ const rolePermissions: RolePermission[] = [
     ],
   },
   {
-    role: 'operator',
-    description: 'Basic operational access for day-to-day tasks',
+    role: 'kpo',
+    description: 'Key Performance Officer with operational access for day-to-day tasks',
     permissions: [
       'View Orders',
       'View Inventory',
       'Update Order Status',
       'View Basic Reports',
+    ],
+  },
+  {
+    role: 'order_booker',
+    description: 'Order booking focused access for order management',
+    permissions: [
+      'Create Orders',
+      'View Customers',
+      'View Inventory',
+      'View Order Reports',
+    ],
+  },
+  {
+    role: 'deliveryman',
+    description: 'Delivery focused access for order fulfillment',
+    permissions: [
+      'View Orders',
+      'Update Delivery Status',
+      'View Routes',
+      'View Customer Locations',
     ],
   },
 ]
@@ -105,7 +125,7 @@ export default function UserManagementPage() {
   const [formData, setFormData] = useState<UserFormData>({
     email: '',
     full_name: '',
-    role: 'operator',
+    role: 'kpo',
     phone: '',
     address: '',
     password: '',
@@ -154,7 +174,7 @@ export default function UserManagementPage() {
             id: '3',
             email: 'sales@company.com',
             full_name: 'Ahmed Ali',
-            role: 'sales_rep',
+            role: 'recovery_officer',
             phone: '+92-302-3333333',
             address: '789 Sales Road, Lahore',
             is_active: true,
@@ -165,7 +185,7 @@ export default function UserManagementPage() {
             id: '4',
             email: 'operator@company.com',
             full_name: 'Sara Khan',
-            role: 'operator',
+            role: 'kpo',
             phone: '+92-303-4444444',
             address: '321 Operations Lane, Lahore',
             is_active: true,
@@ -176,7 +196,7 @@ export default function UserManagementPage() {
             id: '5',
             email: 'inactive@company.com',
             full_name: 'Inactive User',
-            role: 'operator',
+            role: 'kpo',
             phone: null,
             address: null,
             is_active: false,
@@ -346,7 +366,7 @@ export default function UserManagementPage() {
     setFormData({
       email: '',
       full_name: '',
-      role: 'operator',
+      role: 'kpo',
       phone: '',
       address: '',
       password: '',
@@ -362,10 +382,14 @@ export default function UserManagementPage() {
         return 'bg-red-100 text-red-800'
       case 'manager':
         return 'bg-purple-100 text-purple-800'
-      case 'sales_rep':
+      case 'recovery_officer':
         return 'bg-blue-100 text-blue-800'
-      case 'operator':
+      case 'kpo':
         return 'bg-green-100 text-green-800'
+      case 'order_booker':
+        return 'bg-yellow-100 text-yellow-800'
+      case 'deliveryman':
+        return 'bg-orange-100 text-orange-800'
       default:
         return 'bg-gray-100 text-gray-800'
     }
@@ -380,7 +404,7 @@ export default function UserManagementPage() {
   const activeUsers = users.filter(u => u.is_active).length
   const inactiveUsers = users.filter(u => u.is_active === false).length
   const adminCount = users.filter(u => u.role === 'admin').length
-  const salesRepCount = users.filter(u => u.role === 'sales_rep').length
+  const recoveryOfficerCount = users.filter(u => u.role === 'recovery_officer').length
 
   // Check if user has permission to access this page
   if (!isAdmin() && !isManager()) {
@@ -464,8 +488,8 @@ export default function UserManagementPage() {
                 <UsersIcon className="h-6 w-6 text-white" />
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-500">Sales Reps</p>
-                <p className="text-2xl font-semibold text-gray-900">{salesRepCount}</p>
+                <p className="text-sm font-medium text-gray-500">Recovery Officers</p>
+                <p className="text-2xl font-semibold text-gray-900">{recoveryOfficerCount}</p>
               </div>
             </div>
           </div>
@@ -518,8 +542,10 @@ export default function UserManagementPage() {
                       className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                       required
                     >
-                      <option value="operator">Operator</option>
-                      <option value="sales_rep">Sales Representative</option>
+                      <option value="kpo">KPO</option>
+                      <option value="recovery_officer">Recovery Officer</option>
+                      <option value="order_booker">Order Booker</option>
+                      <option value="deliveryman">Deliveryman</option>
                       <option value="manager">Manager</option>
                       {isAdmin() && <option value="admin">Administrator</option>}
                     </select>

@@ -279,16 +279,20 @@ export function useRole() {
   }
 
   const isAdmin = () => hasRole('admin')
-  const isSalesRep = () => hasRole('sales_rep')
-  const isOperator = () => hasRole('operator')
+  const isRecoveryOfficer = () => hasRole('recovery_officer')
+  const isKPO = () => hasRole('kpo')
   const isManager = () => hasRole('manager')
+  const isOrderBooker = () => hasRole('order_booker')
+  const isDeliveryman = () => hasRole('deliveryman')
 
   return {
     role: profile?.role,
     hasRole,
     isAdmin,
-    isSalesRep,
-    isOperator,
+    isRecoveryOfficer,
+    isKPO,
     isManager,
+    isOrderBooker,
+    isDeliveryman,
   }
 }
